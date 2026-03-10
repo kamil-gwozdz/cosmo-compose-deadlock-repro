@@ -1,16 +1,1192 @@
-extend schema
-  @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key", "@external", "@override"])
+extend schema @link(url: "https://specs.af1571o.dev/federation/v2.10", import: ["@f1146", "@external", "@override", "@f1969reable"])
+
+directive @authz on OBJECT
+
+interface T0864 {
+  id: ID!
+}
+
+scalar T0115
 
 type Query {
-  bars: [Bar!]!
+  node(id: ID!): T0864 @override(from: "subgraph-a")
 }
 
-type Foo @key(fields: "id") {
-  id: ID!
-  description: String! @override(from: "subgraph-c")
+type T0665 implements T0864 @key(fields: "fullDatabaseId") @authz @shareable {
+  fullDatabaseId: T0115!
+  id: ID! @shareable
 }
 
-type Bar @key(fields: "id") {
+type T0667 implements T0864 @key(fields: "fullDatabaseId") @authz @shareable {
+  fullDatabaseId: T0115!
+  id: ID! @shareable
+}
+
+type T1253 implements T0864 @key(fields: "databaseId") @authz @shareable {
+  databaseId: Int!
+  id: ID! @shareable
+}
+
+type T0013 implements T0864 @key(fields: "id") @shareable {
   id: ID!
-  title: String!
+}
+
+type T0015 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0071 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0072 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0073 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0079 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0097 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0108 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0109 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0103 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0104 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0106 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0107 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0111 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0112 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0113 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0118 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0124 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0125 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0126 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0127 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0128 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0132 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0136 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0137 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0157 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0168 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0187 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0189 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0227 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0232 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0236 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0237 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0250 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0253 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0269 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0270 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0271 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0268 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0297 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0298 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0299 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0402 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0139 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0488 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0489 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0493 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0495 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0494 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0496 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0497 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0501 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0505 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0517 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0518 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0519 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0521 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0522 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0523 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0535 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0543 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0546 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0557 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0559 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0570 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0571 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0574 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0575 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0576 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0578 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0581 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0584 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0621 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0622 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0640 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0641 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0642 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0661 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0674 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0675 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0679 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0680 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0681 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0682 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0685 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0686 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0687 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0690 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0691 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0692 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0707 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0708 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0709 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0711 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0713 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0715 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0716 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0717 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0718 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0729 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0736 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0737 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0771 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0772 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0773 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0779 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0781 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0782 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0783 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0786 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0807 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0795 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0798 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0809 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0812 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0815 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0818 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0821 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0850 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0861 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0865 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0871 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0880 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0877 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0886 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0887 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0931 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0938 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0939 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0947 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0889 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0891 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0892 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0893 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0895 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0896 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0897 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0898 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0899 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0900 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0903 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0904 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0905 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0906 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0907 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0908 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0909 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0910 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0912 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0915 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0918 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0923 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0924 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0926 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0928 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0930 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0958 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0959 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0962 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0964 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0966 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0967 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0968 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0985 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0988 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0989 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0990 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0991 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0997 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T0998 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1001 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1002 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1007 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1014 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1019 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1039 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1041 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1043 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1046 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1050 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1051 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1056 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1059 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1067 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1075 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1077 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1082 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1090 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1094 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1098 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1099 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1116 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1117 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1125 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1135 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1142 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1143 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1151 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1155 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1159 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1164 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1174 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1175 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1208 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1209 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1210 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1211 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1219 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1226 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1228 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1230 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1231 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1233 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1235 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1236 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1237 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1238 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1239 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1240 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1241 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1242 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1243 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1244 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1245 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1247 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1249 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1251 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1254 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1255 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1266 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1269 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1279 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1281 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1299 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1306 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1307 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1312 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1315 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1316 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1319 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1337 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1358 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1360 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1361 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1364 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1362 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1377 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1379 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1397 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1440 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1452 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1453 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1446 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1448 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1450 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1474 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1475 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1479 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1482 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1488 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1489 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1498 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1504 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1508 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1509 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1510 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1512 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1513 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1524 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1525 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1532 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1539 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1547 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1548 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1557 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1570 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1585 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1595 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1602 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1607 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1766 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1768 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1769 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1770 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1774 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1777 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1779 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1781 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1787 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1793 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
+}
+
+type T1795 implements T0864 @key(fields: "id") @shareable {
+  id: ID!
 }

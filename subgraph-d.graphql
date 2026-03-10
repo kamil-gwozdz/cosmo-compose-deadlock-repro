@@ -1,11 +1,13 @@
-extend schema
-  @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key"])
+extend schema @link(url: "https://specs.af1571o.dev/federation/v2.10", import: ["@f1146", "@override"])
 
-type Query {
-  qux: [Qux!]!
+directive @entityResolver(multi: Boolean) on OBJECT
+
+type T1253 @key(fields: "databaseId") @entityResolver(multi: true) {
+  databaseId: Int!
+  f1387: String! @override(from: "subgraph-a")
+  f1391: String! @override(from: "subgraph-a")
 }
 
-type Qux @key(fields: "id") {
-  id: ID!
-  value: Int!
+type Query {
+  f1790(owner: String!, name: String!): T1253 @override(from: "subgraph-a")
 }

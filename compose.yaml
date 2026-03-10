@@ -1,18 +1,18 @@
 version: 1
 subgraphs:
-  - name: subgraph-a
+  - name: subgraph-d
     routing_url: http://localhost:4001/graphql
     schema:
-      file: ./subgraph-a.graphql
-  - name: subgraph-b
+      file: ./subgraph-d.graphql
+  - name: subgraph-c
     routing_url: http://localhost:4002/graphql
     schema:
-      file: ./subgraph-b.graphql
-  - name: subgraph-c
+      file: ./subgraph-c.graphql
+  - name: subgraph-b
     routing_url: http://localhost:4003/graphql
     schema:
-      file: ./subgraph-c.graphql
-  - name: subgraph-d
+      file: ./subgraph-b.graphql
+  - name: subgraph-a
     routing_url: http://localhost:4004/graphql
     schema:
-      file: ./subgraph-d.graphql
+      file: ./subgraph-a.graphql

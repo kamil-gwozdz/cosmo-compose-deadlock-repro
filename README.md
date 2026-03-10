@@ -1,75 +1,66 @@
 # `wgc router compose` Deadlock Reproduction
 
-Minimal reproduction for [wundergraph/cosmo#2619](https://github.com/wundergraph/cosmo/issues/2619).
+Reproduction for [wundergraph/cosmo#2619](https://github.com/wundergraph/cosmo/issues/2619).
 
 Fix PR: [wundergraph/cosmo#2620](https://github.com/wundergraph/cosmo/pull/2620)
 
 ## Bug
 
-`wgc router compose` deadlocks when federation composition produces errors and the config references 4+ subgraphs. The process prints the error header but hangs indefinitely before rendering the error table.
+`wgc router compose` hangs indefinitely when federation composition produces errors with enough combined text volume. The process prints the error header but never renders the error table.
 
-### Root Cause
-
-`cli-table3`'s built-in `wordWrap: true` option triggers an expensive code path through `string-width` → `emoji-regex` for every word in every table cell. With enough error content (4+ subgraphs), this blocks the Node.js main thread indefinitely.
-
-## Reproduction
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Steps
+## Quick Start
 
 ```bash
-# Install wgc
+git clone https://github.com/kamil-gwozdz/cosmo-compose-deadlock-repro.git
+cd cosmo-compose-deadlock-repro
 npm install
-
-# Run compose (this will hang with affected versions)
-npx wgc router compose -i compose.yaml
+timeout 60 npx wgc router compose -i compose.yaml
+# Exit code 124 = timed out (deadlock confirmed)
 ```
 
-**Expected:** Composition errors are printed in a table and the process exits with code 1.
+## How It Works
 
-**Actual:** The process prints the error header and hangs forever:
+### The Hang Mechanism
 
-```
-We found composition errors, while composing. Please check the errors below:
-█  (cursor blinks here indefinitely)
-```
+1. **Composition fails** with 29 errors totaling **~9 MB of error text** (deeply nested path resolution failures, each 100-430 KB)
+2. The CLI renders errors into a `cli-table3` table with `wordWrap: true`
+3. `cli-table3` calls `string-width` for **every word** in every cell to calculate wrapping
+4. `string-width` executes `emoji-regex` (a 40 KB Unicode regex pattern) on each word
+5. With ~9 MB of text, this means **millions of expensive regex evaluations** in a tight synchronous loop
+6. The process hangs on `table.toString()` and never completes
 
-### Schemas
+### The Error Text Volume Threshold
 
-The reproduction uses 4 subgraphs where `subgraph-b` overrides `description` from `subgraph-c`, and `subgraph-c` overrides `description` from `subgraph-b` — a circular override that produces composition errors.
+The time `cli-table3` takes to render grows **super-linearly** with text volume:
 
-- `subgraph-a.graphql` — Defines `Foo` type with `id` and `name`
-- `subgraph-b.graphql` — Extends `Foo` with `description` overriding from subgraph-c
-- `subgraph-c.graphql` — Extends `Foo` with `description` overriding from subgraph-b (circular)
-- `subgraph-d.graphql` — Defines unrelated `Qux` type (4th subgraph triggers the bug)
+| Error text volume | `table.toString()` time |
+|---|---|
+| 0.1 MB | 0.2s |
+| 0.5 MB | 3s |
+| 1.0 MB | 13s |
+| 2.0 MB | ~90s |
+| **9+ MB** | **hours (effectively infinite)** |
 
-### Verify the deadlock
+### Why These Schemas Trigger It
 
-```bash
-# This will hang (Ctrl+C may not work, use Ctrl+\ or kill):
-npx wgc router compose -i compose.yaml
+The schemas model a common federation pattern:
 
-# Workaround with timeout:
-timeout 10 npx wgc router compose -i compose.yaml
-```
+- **subgraph-a** (19K lines): Large primary API with ~300 entity types, heavily interconnected via Connection/Edge patterns. Each type references 5-15 other types.
+- **subgraph-b** (1.2K lines): Interface resolver that claims `@key(fields: "id")` on ~295 types
+- **subgraph-c/d**: Small domain services that `@override` fields from subgraph-a
 
-### Verify the fix works
-
-Once [PR #2620](https://github.com/wundergraph/cosmo/pull/2620) is merged, the compose command should render the error table and exit normally.
+The composition engine tries to resolve fields like `id` and `fullDatabaseId` through every possible path in subgraph-a's type graph. With ~300 interconnected entity types, the engine walks paths **hundreds of levels deep**, producing individual error messages of 300-430 KB each.
 
 ## Affected Versions
 
 - `wgc@0.102.4`
 - `wgc@0.108.0`
+- `wgc@0.109.0`
 
-(Likely all recent versions.)
+(Likely all versions using `cli-table3` with `wordWrap: true`.)
 
-## Environment
+## Workaround
 
-Tested on:
-- Linux (Debian/Ubuntu in GitHub Codespaces)
-- Node.js v18+
+```bash
+timeout 60 npx wgc router compose -i compose.yaml
+```

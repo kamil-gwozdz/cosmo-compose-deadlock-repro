@@ -1,11 +1,146 @@
-extend schema
-  @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key", "@external", "@override"])
+extend schema @link(url: "https://specs.af1571o.dev/federation/v2.10", import: ["@f1146", "@override", "@external", "@requires", "@f1969reable"])
 
-type Query {
-  baz: String
+directive @entityResolver(multi: Boolean) on OBJECT
+
+"""Deprecated."""
+directive @debug on FIELD_DEFINITION
+
+scalar T0115
+
+scalar T0412
+
+scalar T1552
+
+type T0665 @key(fields: "fullDatabaseId") @entityResolver(multi: true) {
+  fullDatabaseId: T0115! @override(from: "subgraph-a")
+  f1805: Int! @override(from: "subgraph-a")
+  id: ID! @override(from: "subgraph-a") @shareable
+  f1420: Int! @override(from: "subgraph-a")
+  f2203: String! @override(from: "subgraph-a")
+  f0216: String! @override(from: "subgraph-a")
+  f0467: T0412! @override(from: "subgraph-a")
+  f2382: T0412! @override(from: "subgraph-a")
+  f0301: T0412 @override(from: "subgraph-a")
+  f1220: Boolean! @override(from: "subgraph-a")
+  f2076: T0700! @override(from: "subgraph-a")
+  f2078(enableDuplicate: Boolean = false): T0701 @override(from: "subgraph-a")
+  f1790: T1253! @override(from: "subgraph-a")
+  f1872: T1552! @override(from: "subgraph-a")
+  url: T1552! @override(from: "subgraph-a")
+  f0218: T1552! @override(from: "subgraph-a")
+  f0220: T1552! @override(from: "subgraph-a")
+  f0333(after: String, before: String, first: Int, last: Int, orderBy: T0667Order): T0667Connection! @override(from: "subgraph-a")
 }
 
-type Foo @key(fields: "id") {
-  id: ID!
-  description: String! @override(from: "subgraph-b")
+enum T0700 {
+  OPEN
+  CLOSED
+}
+
+enum T0701 {
+  REOPENED
+  NOT_PLANNED
+  COMPLETED
+  DUPLICATE
+}
+
+input T0667Order {
+  direction: T0885!
+  field: T0667OrderField!
+}
+
+enum T0667OrderField {
+  UPDATED_AT
+}
+
+input T0697 {
+  assignee: String
+  createdBy: String
+  labels: [String!]
+  mentioned: String
+  milestone: String
+  milestoneNumber: String
+  since: T0412
+  states: [T0700!]
+  type: String
+  viewerSubscribed: Boolean = false
+}
+
+input T0665Order {
+  direction: T0885!
+  field: T0665OrderField!
+}
+
+enum T0665OrderField {
+  COMMENTS
+  CREATED_AT
+  UPDATED_AT
+}
+
+enum T0885 {
+  ASC
+  DESC
+}
+
+type T0667 @key(fields: "fullDatabaseId") @entityResolver(multi: true) {
+  fullDatabaseId: T0115! @override(from: "subgraph-a")
+  id: ID! @override(from: "subgraph-a") @shareable
+  databaseId: Int @override(from: "subgraph-a")
+  f0216: String! @override(from: "subgraph-a")
+  f0467: T0412! @override(from: "subgraph-a")
+  f2382: T0412! @override(from: "subgraph-a")
+  f1658: T0412 @override(from: "subgraph-a")
+  f1054: Boolean! @override(from: "subgraph-a")
+  f1356: String @override(from: "subgraph-a")
+  f1108: T0665! @override(from: "subgraph-a")
+  f1790: T1253! @override(from: "subgraph-a")
+}
+
+type T0713 @key(fields: "id") @entityResolver(multi: true) {
+  fullDatabaseId: T0115! @override(from: "subgraph-a")
+  id: ID! @override(from: "subgraph-a")
+  f1387: String! @override(from: "subgraph-a")
+  f0317: String! @override(from: "subgraph-a")
+  f0570: String @override(from: "subgraph-a")
+  f1023: Boolean! @override(from: "subgraph-a")
+  f0467: T0412 @override(from: "subgraph-a")
+  f2382: T0412 @override(from: "subgraph-a")
+  f1131(after: String, before: String, filterBy: T0697, first: Int, labels: [String!], last: Int, orderBy: T0665Order, states: [T0700!]): T0665Connection! @override(from: "subgraph-a")
+}
+
+type T0667Connection @shareable {
+  edges: [T0667Edge]
+  nodes: [T0667]
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type T0667Edge @shareable {
+  cursor: String!
+  node: T0667
+}
+
+type T0665Connection @shareable {
+  edges: [T0665Edge]
+  nodes: [T0665]
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type T0665Edge @shareable {
+  cursor: String!
+  node: T0665
+}
+
+type PageInfo @shareable {
+  endCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+}
+
+type T1253 @key(fields: "databaseId") @entityResolver(multi: true) {
+  databaseId: Int! @override(from: "subgraph-a")
+  f1108(number: Int!): T0665 @override(from: "subgraph-a")
+  f1131(after: String, before: String, filterBy: T0697, first: Int, labels: [String!], last: Int, orderBy: T0665Order, states: [T0700!]): T0665Connection! @override(from: "subgraph-a")
 }
