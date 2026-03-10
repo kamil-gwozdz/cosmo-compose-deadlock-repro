@@ -1,0 +1,11 @@
+extend schema
+  @link(url: "https://specs.apollo.dev/federation/v2.5", import: ["@key", "@external", "@override"])
+
+type Query {
+  baz: String
+}
+
+type Foo @key(fields: "id") {
+  id: ID!
+  description: String! @override(from: "subgraph-b")
+}

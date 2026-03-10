@@ -1,0 +1,13 @@
+{
+  "name": "cosmo-compose-deadlock-repro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal reproduction for wundergraph/cosmo#2619 — wgc router compose deadlock with 4+ subgraphs",
+  "scripts": {
+    "compose": "wgc router compose -i compose.yaml",
+    "compose:timeout": "timeout 10 wgc router compose -i compose.yaml"
+  },
+  "dependencies": {
+    "wgc": "0.108.0"
+  }
+}
